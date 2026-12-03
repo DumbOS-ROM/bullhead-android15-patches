@@ -1,7 +1,7 @@
 # CHECKPOINT — bullhead (DumbOS / LineageOS 22.2 - Android 15)
 
-- **Tanggal/Waktu:** 2026-12-03 21:42 WIB (Rebuild Full ROM dengan Update DumbOS `85c2495` / `9c6aaeec`)
-- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261203-UNOFFICIAL-bullhead.zip` (`856M`, SHA-256: `bcef5015fb02a23cb85f6b618b400ded66ec46f1b2fa1c97eddcd12c4932beb2`) | `boot.img` (`13M`, SHA-256: `dc3c425830ec68b065586f970e89a786b50ff9fbd49d774371a385c4a4cc92ec`) | `recovery.img` (`19M`, SHA-256: `b5c712fa6608b15d232696556866d47818d8e883ba176c9c766f018d9c91f3f9`)
+- **Tanggal/Waktu:** 2026-12-04 01:12 WIB (Full Build Varian `-user` Bersih Tanpa Error)
+- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261203-UNOFFICIAL-bullhead.zip` (`848M`, `ro.build.type=user`, SHA-256: `7556e10edec51ce2d1832a313486d68b7c2caa28808e9868373278e25007753b`) | `boot.img` (`13381632` bytes, SHA-256: `6dcbd832ca73336eff52e09f7b8c94038e372143bf2acef11500f72f6776fc4a`) | `recovery.img` (`19722240` bytes, SHA-256: `2d24df100b9d6bf75cae401a49e065c5de6fd160aa3ebad1e28a30cc5bdb1fad`)
 - **Platform Base (`frameworks/base`):** `DumbOS-ROM/android_frameworks_base@9c6aaeec` (skip PrintSpooler bind, direct zero-latency Recents, DisplayDensityUtils fix, microG spoofing)
 - **Vendor DumbOS:** `DumbOS-ROM/android_vendor_dumbos@85c2495` (`perf(lineage-22.2): non-destructive ART/compiler, Skia/jank, freezer & logging optimizations`)
 - **Device Tree & Kernel Fork:** `DumbOS-ROM/android_device_lge_bullhead` & `DumbOS-ROM/android_kernel_lge_bullhead` (branch `dumbos-22.2-bullhead`, Linux `3.10` + eBPF backport `5.4.302`)
@@ -44,13 +44,13 @@ Semua patch disimpan di `DumbOS-ROM/bullhead-android15-patches` dan diterapkan v
 
 ## 3. Catatan Error Patch Saat Rebuild & Perbaikannya
 - **`0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` & `0008-fonts-Disable-installable-on-AOSP-fonts-xml-for-Dumb.patch`:** Keduanya berformat raw `git diff` (tanpa header `From `), sehingga `git am` gagal dengan `Patch format detection failed`. Diperbaiki di `scripts/apply_patches.sh` dengan fallback `git apply --index` + `git commit` bila `git am` gagal.
-- **Build `-user` Siap Dijalankan (Menunggu Server Kosong):** Manifest `local_manifests/bullhead_dumbos.xml`, `AndroidProducts.mk` (`8cb0492` dengan `lineage_bullhead-user`), dan `scripts/build_user.sh` (`7600cc8`) sudah siap dan di-push ke `DumbOS-ROM`. Jalankan `./scripts/build_user.sh ~/dumbos-15` saat server tidak dipakai ROM lain.
-- **Belum diuji di perangkat fisik:** Build `20261203` (`bcef5015...`) perlu di-flash ke Nexus 5X (plus `/cache/blod` jika unit BLOD) untuk verifikasi boot & hardware (Fase 2–4).
+- **Build `-user` Berhasil Tanpa Error (`2026-12-04`):** `lunch lineage_bullhead-bp1a-user` -> `mka bacon` selesai dalam `31:28` dengan `0` error setelah membersihkan sisa `angler` di server (`ro.build.type=user` terverifikasi, `libprocessgroup.so` memiliki fallback cgroup v2).
+- **Belum diuji di perangkat fisik:** Build `-user` (`7556e10e...`) perlu di-flash ke Nexus 5X (plus `/cache/blod` jika unit BLOD) untuk verifikasi boot & hardware (Fase 2–4).
 
 ## 4. Hipotesis yang Sudah Digugurkan (Ruled-Out)
 - *`extract-files.py` gagal dengan `Partition system not extracted` / `Some files failed to process`:* Sudah diselesaikan di `scripts/extract_blobs.sh` dan `proprietary-files.txt`.
 - *Stuck logo Google pada build `20261125` (`D:\DumbOS-ROM`) disebabkan oleh patch BLOD atau microG `c57d659cb`:* Digugurkan oleh diff biner langsung (`OLD` vs `NEW`), yang membuktikan hilangnya 8 patch kompatibilitas kernel 3.10 (khususnya `libprocessgroup` cgroup v2) sebagai akar masalah.
 
 ## 5. Bukti Audit Terakhir
-- **Build Server:** `waffle.serverhive.in` (`~/dumbos-15`, build `20261203` `23:16`, exit code `0`, `SHA256SUMS.txt` terverifikasi 100% lokal di `D:\Custom Rom's Stuff\Project Custom Rom LG Nexus 5x`).
-- **Uptime Uji Perangkat:** Menunggu uji flash build `20261203`.
+- **Build Server:** `waffle.serverhive.in` (`~/dumbos-15`, build `-user` `31:28`, exit code `0`, `SHA256SUMS.txt` terverifikasi 100% lokal di `D:\Custom Rom's Stuff\Project Custom Rom LG Nexus 5x`).
+- **Uptime Uji Perangkat:** Menunggu uji flash build `-user` `7556e10e...`.
