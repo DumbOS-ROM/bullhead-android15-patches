@@ -44,12 +44,13 @@ Semua patch disimpan di `DumbOS-ROM/bullhead-android15-patches` dan diterapkan v
 
 ## 3. Catatan Error Patch Saat Rebuild & Perbaikannya
 - **`0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` & `0008-fonts-Disable-installable-on-AOSP-fonts-xml-for-Dumb.patch`:** Keduanya berformat raw `git diff` (tanpa header `From `), sehingga `git am` gagal dengan `Patch format detection failed`. Diperbaiki di `scripts/apply_patches.sh` dengan fallback `git apply --index` + `git commit` bila `git am` gagal.
-- **Belum diuji di perangkat fisik:** Build bersih `20261126` (`4cccc84c...`) perlu di-flash ke Nexus 5X (plus `/cache/blod` jika unit BLOD) untuk verifikasi boot & hardware (Fase 2–4).
+- **Build `-user` Siap Dijalankan (Menunggu Server Kosong):** Manifest `local_manifests/bullhead_dumbos.xml`, `AndroidProducts.mk` (`8cb0492` dengan `lineage_bullhead-user`), dan `scripts/build_user.sh` (`7600cc8`) sudah siap dan di-push ke `DumbOS-ROM`. Jalankan `./scripts/build_user.sh ~/dumbos-15` saat server tidak dipakai ROM lain.
+- **Belum diuji di perangkat fisik:** Build `20261203` (`bcef5015...`) perlu di-flash ke Nexus 5X (plus `/cache/blod` jika unit BLOD) untuk verifikasi boot & hardware (Fase 2–4).
 
 ## 4. Hipotesis yang Sudah Digugurkan (Ruled-Out)
 - *`extract-files.py` gagal dengan `Partition system not extracted` / `Some files failed to process`:* Sudah diselesaikan di `scripts/extract_blobs.sh` dan `proprietary-files.txt`.
 - *Stuck logo Google pada build `20261125` (`D:\DumbOS-ROM`) disebabkan oleh patch BLOD atau microG `c57d659cb`:* Digugurkan oleh diff biner langsung (`OLD` vs `NEW`), yang membuktikan hilangnya 8 patch kompatibilitas kernel 3.10 (khususnya `libprocessgroup` cgroup v2) sebagai akar masalah.
 
 ## 5. Bukti Audit Terakhir
-- **Build Server:** `waffle.serverhive.in` (`~/dumbos-15`, clean full build `18:58`, exit code `0`, `SHA256SUMS.txt` terverifikasi).
-- **Uptime Uji Perangkat:** Menunggu uji flash build `20261126`.
+- **Build Server:** `waffle.serverhive.in` (`~/dumbos-15`, build `20261203` `23:16`, exit code `0`, `SHA256SUMS.txt` terverifikasi 100% lokal di `D:\Custom Rom's Stuff\Project Custom Rom LG Nexus 5x`).
+- **Uptime Uji Perangkat:** Menunggu uji flash build `20261203`.
