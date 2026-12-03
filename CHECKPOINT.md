@@ -1,9 +1,9 @@
 # CHECKPOINT — bullhead (DumbOS / LineageOS 22.2 - Android 15)
 
-- **Tanggal/Waktu:** 2026-11-26 14:00 WIB (Clean Full Rebuild dengan Patch Kernel 3.10 Lengkap)
-- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261126-UNOFFICIAL-bullhead.zip` (`862M`, SHA-256: `4cccc84ced3b33ccddbba759b352ec2bbd5b117cf97e3f8507af57ab89542837`) | `boot.img` (`13M`, SHA-256: `d81a1ade930b50ec6cf1cc5fb732e6a2d9dcb8d033925d6b3b726dd6e4135fc`) | `recovery.img` (`19M`, SHA-256: `d8619cb0f0c420ada886cdecc51ee21d6325aeff25a4dce25c65b8ef14430012`)
-- **Platform Base (`frameworks/base`):** `DumbOS-ROM/android_frameworks_base@c57d659cb` (`full microG signature spoofing for priv-apps, hasSigningCertificate & checkSignatures`)
-- **Vendor DumbOS:** `DumbOS-ROM/android_vendor_dumbos@7bc0bdf` (`feat(lineage-22.2): add DumbQuickStepService for swipe gesture navigation & Settings nav menu`)
+- **Tanggal/Waktu:** 2026-12-03 21:42 WIB (Rebuild Full ROM dengan Update DumbOS `85c2495` / `9c6aaeec`)
+- **Build ID / Artifact Terakhir:** `DumbOS-22.2-20261203-UNOFFICIAL-bullhead.zip` (`856M`, SHA-256: `bcef5015fb02a23cb85f6b618b400ded66ec46f1b2fa1c97eddcd12c4932beb2`) | `boot.img` (`13M`, SHA-256: `dc3c425830ec68b065586f970e89a786b50ff9fbd49d774371a385c4a4cc92ec`) | `recovery.img` (`19M`, SHA-256: `b5c712fa6608b15d232696556866d47818d8e883ba176c9c766f018d9c91f3f9`)
+- **Platform Base (`frameworks/base`):** `DumbOS-ROM/android_frameworks_base@9c6aaeec` (skip PrintSpooler bind, direct zero-latency Recents, DisplayDensityUtils fix, microG spoofing)
+- **Vendor DumbOS:** `DumbOS-ROM/android_vendor_dumbos@85c2495` (`perf(lineage-22.2): non-destructive ART/compiler, Skia/jank, freezer & logging optimizations`)
 - **Device Tree & Kernel Fork:** `DumbOS-ROM/android_device_lge_bullhead` & `DumbOS-ROM/android_kernel_lge_bullhead` (branch `dumbos-22.2-bullhead`, Linux `3.10` + eBPF backport `5.4.302`)
 - **Batas Partisi:** `boot` <= `33554432` bytes (aktual `13565952`, 40.43%) | `recovery` <= `33554432` bytes (aktual `19771392`, 58.92%) | `system` <= `3221225472` bytes (aktual `2.1G`) | `cache` <= `100663296` bytes | `userdata` <= `11649679360` bytes
 
@@ -39,7 +39,8 @@ Semua patch disimpan di `DumbOS-ROM/bullhead-android15-patches` dan diterapkan v
 - `patches/system_memory_lmkd/0001-lmkd-support-in-kernel-LMK-without-PSI-monitoring.patch` — In-kernel LMK tanpa PSI monitoring.
 - `patches/system_netd/0001-netd-use-legacy-bandwidth-control-without-BPF.patch` — Legacy bandwidth control tanpa BPF.
 - `patches/vendor_partner_gms/0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` — Mengubah pola `zip2zip` di `GmsCore/Android.mk` dari `/**` menjadi `/**/*` untuk Android 15.
-- `DumbOS-ROM/android_device_lge_bullhead` (`proprietary-files.txt`) — Fixup hash `vendor/app/ims/ims.apk` disesuaikan ke `e8ef07d1899e5ccc2fb0b0374b3d8f2afc371fb4`.
+- `DumbOS-ROM/android_device_lge_bullhead` (`proprietary-files.txt`, `AndroidProducts.mk`) — Fixup hash `vendor/app/ims/ims.apk` disesuaikan ke `e8ef07d1899e5ccc2fb0b0374b3d8f2afc371fb4`, dan `lineage_bullhead-user` ditambahkan ke `COMMON_LUNCH_CHOICES`.
+- `scripts/build_user.sh` — Script build varian `-user` (`lunch lineage_bullhead-bp1a-user`, otomatis signing jika `~/.android-certs/releasekey.pk8` tersedia, atau `mka bacon` dengan `testkey`).
 
 ## 3. Catatan Error Patch Saat Rebuild & Perbaikannya
 - **`0001-GmsCore-Fix-zip2zip-glob-pattern-for-Android-15.patch` & `0008-fonts-Disable-installable-on-AOSP-fonts-xml-for-Dumb.patch`:** Keduanya berformat raw `git diff` (tanpa header `From `), sehingga `git am` gagal dengan `Patch format detection failed`. Diperbaiki di `scripts/apply_patches.sh` dengan fallback `git apply --index` + `git commit` bila `git am` gagal.
